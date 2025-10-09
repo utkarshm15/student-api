@@ -9,13 +9,13 @@ import (
 )
 
 type Config struct {
-	Env         string `yaml:"env" env:"ENV" en-required:"true" env-default:"production"`
-	StoragePath string `yaml:"storage_path" en-required:"true"`
-	HttpServer  `yaml:"http_server" en-required:"true"`
+	Env         string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
+	StoragePath string `yaml:"storage_path" env-required:"true"`
+	HttpServer  `yaml:"http_server" env-required:"true"`
 }
 
 type HttpServer struct {
-	Address string
+	Address string `yaml:"address" env-required:"true"`
 }
 
 func MustLoad() *Config{
